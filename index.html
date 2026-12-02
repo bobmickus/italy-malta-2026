@@ -255,6 +255,8 @@ h1,h2,h3{
   .overview-slide,.leg-map-slide,.gallery-slide,.italy-slide{padding:34px 22px 30px;}
   .leg-map-top,.gallery-top{flex-direction:column;gap:10px;}
 }
+/* Dark treatment for background tiles only; markers and routes remain unchanged. */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.65) brightness(.88); }
 </style>
 </head>
 <body>
@@ -494,8 +496,8 @@ function drawRoute(map, pts, mode){
   const def = {el:s, onShow: async function(){
     if(def._map) { def._map.invalidateSize(); return; }
     const map = L.map('overviewMap', {zoomControl:true, scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:19
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' , maxZoom:19
     }).addTo(map);
     def._map = map;
     const pts = legs.map(l=>[l.lat,l.lon]);
@@ -556,8 +558,8 @@ function drawRoute(map, pts, mode){
   const def = {el:s, onShow: async function(){
     if(def._map){ def._map.invalidateSize(); return; }
     const map = L.map('italyMap', {zoomControl:true, scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:19
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' , maxZoom:19
     }).addTo(map);
     def._map = map;
     const pts = allStops.map(p=>[p.lat,p.lon]);
@@ -602,8 +604,8 @@ function drawRoute(map, pts, mode){
   const def = {el:s, onShow: function(){
     if(def._map){ def._map.invalidateSize(); return; }
     const map = L.map('maltaZoomMap', {zoomControl:true, scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:19
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' , maxZoom:19
     }).addTo(map);
     def._map = map;
     L.marker([malta.lat,malta.lon], {icon:L.divIcon({className:'dot-icon start', iconSize:[16,16]})})
@@ -636,8 +638,8 @@ function buildTransitMapSlide(opts){
   const def = {el, onShow: async function(){
     if(def._map){ def._map.invalidateSize(); return; }
     const map = L.map(mapId, {zoomControl:true, scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:19
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' , maxZoom:19
     }).addTo(map);
     def._map = map;
     const p1 = [opts.fromLat, opts.fromLon], p2 = [opts.toLat, opts.toLon];
