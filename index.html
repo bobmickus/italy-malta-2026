@@ -257,6 +257,8 @@ h1,h2,h3{
 }
 /* Dark treatment for background tiles only; markers and routes remain unchanged. */
 .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.65) brightness(.88); }
+
+.detail-slide{padding:clamp(20px,4vw,55px);overflow:auto;gap:16px}.detail-slide h2{font-size:clamp(1.8rem,3.8vw,3.2rem)}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}.detail-copy{overflow:auto;line-height:1.5}.detail-copy h3{font-size:1.5rem;margin:12px 0 6px}.detail-copy p{margin:8px 0 16px}.detail-copy a,.detail-slide a{color:var(--gold)}.detail-photos{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;min-height:200px}.detail-photos figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--sea-2)}.detail-photos img{width:100%;height:100%;object-fit:cover}.detail-photos figcaption{position:absolute;bottom:0;left:0;right:0;padding:8px;background:#0c2226dd;font-size:.75rem}.people{display:flex;flex-wrap:wrap;gap:7px}.people span{border:1px solid #d8aa5555;border-radius:20px;padding:5px 10px}.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.time-grid div{background:var(--sea-2);padding:12px;border-radius:10px}.time-grid strong{display:block;color:var(--gold);font-size:1.7rem}.detail-note{color:var(--mist-dim);font-size:.82rem}.detail-slide .detail-copy:only-child{grid-column:1/-1}@media(max-width:820px){.detail-layout{display:block;overflow:visible}.detail-photos{grid-template-rows:repeat(2,180px);margin-top:12px}.detail-copy{overflow:visible}.detail-slide{overflow:auto}.detail-slide h2{font-size:1.8rem}}
 </style>
 </head>
 <body>
@@ -286,15 +288,15 @@ const londonPhotos = [
 const legs = [
   {
     key:"london1", city:"London", country:"England", lat:51.5074, lon:-0.1278,
-    dates:"Dec 11 – 12", note:"SFO → LHR overnight flight. First stop: the Sheraton Heathrow, before heading south into Italy.",
+    dates:"Dec 11 – 12", note:"Bob & Laina fly SFO → LHR overnight. First stop: Sheraton Heathrow.",
     arrival:true, mode:null, photos: londonPhotos
   },
   {
     key:"matera", city:"Matera", country:"Basilicata, Italy", lat:40.6664, lon:16.6043,
-    dates:"Dec 13 – 15", note:"A drive south from Naples into Basilicata and the ancient cave city of Matera.",
+    dates:"Dec 14 – 15", note:"A drive south from Naples into Basilicata and the ancient cave city of Matera.",
     mode:"drive",
     hops:[
-      {mode:"flight", title:"Step One: Fly from London to Naples", fromName:"London", fromLat:51.5074, fromLon:-0.1278, toName:"Naples", toLat:40.8518, toLon:14.2681, note:"LHR → NAP overnight flight into Naples."},
+      {mode:"flight", title:"Step One: Fly from London to Naples", fromName:"London", fromLat:51.5074, fromLon:-0.1278, toName:"Naples", toLat:40.8518, toLon:14.2681, note:"LHR → NAP · Dec 13 · 07:55–11:45. Overnight in Naples before driving to Matera on Dec 14."},
       {mode:"drive", title:"Drive from Naples to Matera", fromName:"Naples", fromLat:40.8518, fromLon:14.2681, toName:"Matera", toLat:40.6664, toLon:16.6043, note:"A scenic drive south into Basilicata and the ancient cave city of Matera."}
     ],
     photos:[
@@ -305,8 +307,8 @@ const legs = [
     ]
   },
   {
-    key:"ostuni", city:"Ostuni", country:"Puglia, Italy", lat:40.7288, lon:17.5794,
-    dates:"Dec 16 – 17", note:"Drop the car at Bari, then a train onward to Lecce — with a stop in the whitewashed hill town of Ostuni.",
+    key:"ostuni", city:"Locorotondo / Ostuni", country:"Puglia, Italy", lat:40.7288, lon:17.5794,
+    dates:"Dec 16 – 18", note:"Explore Locorotondo or Ostuni; the precise base is to be confirmed.",
     mode:"drive", photos:[
       {f:"Ostuni_banner.JPG", cap:"Ostuni, the Città Bianca"},
       {f:"Ostuni_-_Piazza_della_Libertà_-_3.jpg", cap:"Piazza della Libertà"},
@@ -316,7 +318,7 @@ const legs = [
   },
   {
     key:"lecce", city:"Lecce", country:"Puglia, Italy", lat:40.3515, lon:18.1750,
-    dates:"Dec 18 – 20", note:"Deeper into the Puglia region — the baroque heart of the Salento peninsula.",
+    dates:"Dec 19 – 20", note:"Deeper into the Puglia region — the baroque heart of the Salento peninsula.",
     mode:"train", photos:[
       {f:"Lecce_banner_Cathedral.jpg", cap:"Lecce Cathedral, Piazza Duomo"},
       {f:"Puglia_Lecce2_tango7174.jpg", cap:"Piazza Duomo at blue hour"},
@@ -325,8 +327,8 @@ const legs = [
     ]
   },
   {
-    key:"sorrento", city:"Sorrento", country:"Campania, Italy", lat:40.6263, lon:14.3757,
-    dates:"Dec 21 – 23", note:"Full group reunion on the Sorrentine cliffs overlooking the Bay of Naples.",
+    key:"salerno", city:"Salerno", country:"Campania, Italy", lat:40.6824, lon:14.7681,
+    dates:"Dec 21 – 23", note:"All 12 reunite in Salerno. Pompeii on Dec 22; Amalfi Coast tour on Dec 23 before the night train.",
     mode:"train", photos:[
       {f:"Marina_Grande,_Sorrento.jpg", cap:"Marina Grande"},
       {f:"View_of_Sorrento.jpg", cap:"Clifftop views of Sorrento"},
@@ -337,7 +339,7 @@ const legs = [
   {
     key:"syracuse", city:"Syracuse / Ortigia", country:"Sicily, Italy", lat:37.0587, lon:15.2933,
     dates:"Dec 24 – 27", note:"Christmas in Sicily, based on the ancient island of Ortigia.",
-    mode:"ferry", photos:[
+    mode:"train", photos:[
       {f:"Piazza_Duomo_Siracusa.jpg", cap:"Piazza Duomo, Ortigia"},
       {f:"Siracusa,_Ortigia,_Piazza_Duomo.jpg", cap:"Ortigia's Piazza Duomo"},
       {f:"Duomo_di_Siracusa.jpg", cap:"Siracusa Cathedral"},
@@ -422,6 +424,7 @@ async function roadRoute(p1, p2){
 }
 
 async function routeFor(mode, p1, p2){
+  if(mode==="train") { if(Math.abs(p1[0]-40.6824)<.01 && p2[0]<38) return [p1,[38.22,15.64],[38.19,15.55],[37.73,15.18],[37.47,15.07],p2]; return [p1,p2]; }
   if(mode==="flight" || mode==="ferry") return arcPoints(p1, p2, mode==="ferry"?0.09:0.16);
   return roadRoute(p1, p2);
 }
@@ -448,7 +451,7 @@ function drawRoute(map, pts, mode){
     <div class="eyebrow">A Family Journey · Dec 2026 – Jan 2027</div>
     <h1>Italy <span class="amp">&amp;</span> Malta</h1>
     <div class="bon-voyage">Bon Voyage!</div>
-    <div class="trip-dates">December 12, 2026 – January 10, 2027</div>
+    <div class="trip-dates">December 11, 2026 – January 14, 2027</div>
     <div class="route-strip">
       ${legs.map(l=>`<div class="route-chip">${l.city}</div>`).join("")}
     </div>
@@ -481,7 +484,7 @@ function drawRoute(map, pts, mode){
   s.innerHTML = `
     <div class="slide-head">
       <h2>The Full Route</h2>
-      <div class="eyebrow">9 stops · 3 countries</div>
+      <div class="eyebrow">Main route · 3 countries</div>
     </div>
     <div style="position:relative;flex:1;min-height:0;">
       <div id="overviewMap" style="position:absolute;inset:0;"></div>
@@ -542,14 +545,14 @@ function drawRoute(map, pts, mode){
   s.innerHTML = `
     <div class="slide-head">
       <h2>Italy and Malta</h2>
-      <div class="eyebrow">Naples → Matera → Ostuni → Lecce → Sorrento → Syracuse → Taormina → Malta</div>
+      <div class="eyebrow">Naples → Matera → Ostuni → Lecce → Salerno → Syracuse → Taormina → Malta</div>
     </div>
     <div style="position:relative;flex:1;min-height:0;">
       <div id="italyMap" style="position:absolute;inset:0;"></div>
       <div class="map-legend">
         <span><i></i>Drive</span>
         <span><i class="train"></i>Train</span>
-        <span><i class="ferry"></i>Ferry · Sicily–Malta</span>
+        <span><i class="ferry"></i>Flight · Sicily–Malta</span>
         <span><i style="border-top:2px dashed #6FCF7A;background:none;"></i>Inbound flight</span>
         <span><i style="border-top:2px dashed #E2564B;background:none;"></i>Outbound flight</span>
       </div>
@@ -575,8 +578,8 @@ function drawRoute(map, pts, mode){
       routeFor(mode, [from.lat,from.lon], [to.lat,to.lon]).then(rpts=> drawRoute(map, rpts, mode));
     }
     const taormina = legs.find(l=>l.key==="taormina");
-    routeFor("ferry", [taormina.lat,taormina.lon], [malta.lat,malta.lon]).then(rpts=>{
-      L.polyline(rpts, {color:'#6FA6B8', weight:2.2, dashArray:'1 6', opacity:.9, lineCap:'round'}).addTo(map);
+    routeFor("flight", [taormina.lat,taormina.lon], [malta.lat,malta.lon]).then(rpts=>{
+      L.polyline(rpts, {color:'#D86A3E', weight:2.2, dashArray:'1 6', opacity:.9, lineCap:'round'}).addTo(map);
     });
     const inArc = arcPoints([london.lat,london.lon], [naples.lat,naples.lon]);
     L.polyline(inArc, {color:'#6FCF7A', weight:2.2, dashArray:'1 8', opacity:.9, lineCap:'round'}).addTo(map);
@@ -657,13 +660,19 @@ function buildTransitMapSlide(opts){
   return def;
 }
 
+const stayData = {"london1": ["Dec 12", "Sheraton Heathrow Hotel", "Bob/Laina", "SFO departure Dec 11 at 22:35; London arrival Dec 12 at 15:10.", "https://www.marriott.com/en-us/hotels/lhrsi-sheraton-heathrow-hotel/photos/", []], "naples": ["Dec 13", "Barbarella Home", "Bob/Laina/Tom/Joan", "Bob & Laina arrive from Heathrow; Tom & Joan join in Naples. Arrival times for Tom & Joan differ across the workbook; confirm.", "", []], "matera": ["Dec 14–15", "Terra e Cuore", "Bob/Laina/Tom/Joan", "Drive from Naples; allow about 3 hours per itinerary. Confirm parking.", "", []], "ostuni": ["Dec 16–18", "Casa Noblis / Casa Nobilius", "Bob/Laina/Tom/Joan", "Workbook lists Locorotondo or Ostuni; spelling and exact location need confirmation.", "", []], "lecce": ["Dec 19–20", "Casa Chiara", "Bob/Laina/Tom/Joan", "Explore the Baroque city.", "https://www.booking.com/hotel/it/casa-chiara-roof-terrace-100m-to-the-historical-center.html", []], "groupLondon": ["Dec 18–20", "London Airbnb (listing in booking options)", "Kris/Alex/Dom/Spencer/Maddie/Ingrid/Ryan/Jessie", "Christmas activities, British Museum, football or Harry Potter. Fly Gatwick to Naples Dec 21, 10:35–14:25; continue to Salerno.", "https://www.airbnb.com/rooms/1007162050341668606", []], "salerno": ["Dec 21–23", "Le Sei Porte", "Bob/Laina/Tom/Joan/Kris/Alex/Dom/Spencer/Maddie/Ingrid/Ryan/Jessie", "Dec 22: Pompeii with Roberto. Dec 23: Amalfi Coast tour, then overnight train. Lodging nights Dec 21–22.", "https://www.leseiporte.it/", [["https://www.leseiporte.it/wp-content/uploads/2025/06/Le-sei-porte-stanza-3.webp", "Guest room · Le Sei Porte"], ["https://www.leseiporte.it/wp-content/uploads/2025/06/Le-sei-porte-desk.webp", "Reception · Le Sei Porte"]]], "syracuse": ["Dec 24–27", "5E Villa", "Bob/Laina/Tom/Joan/Kris/Alex/Dom/Spencer/Maddie/Ingrid/Ryan/Jessie", "Christmas in the Syracuse / Ortigia area. Exact location to confirm.", "https://www.vrbo.com/11326737ha", []], "taormina": ["Dec 28–30", "Villa MareMonti", "Bob/Laina/Tom/Joan/Kris/Alex/Dom/Spencer/Maddie/Ingrid/Ryan/Jessie", "Five bedrooms across two apartments. Jessie is omitted from the named list on Dec 29–30, although the sheet still says 12 guests; confirm.", "https://villamaremontiapartments.com/en/villa-maremonti-taormina", [["https://l.icdbcdn.com/oh/6aa389f7-33e2-4279-a035-06c0add225d7.jpg?w=1280", "View from the property · Villa MareMonti"], ["https://l.icdbcdn.com/oh/85ad1864-97c0-40c9-8f46-f0886708c0f4.jpg?w=1280", "Bedroom · Villa MareMonti"]]], "malta": ["Dec 31–Jan 7", "Vallette View Apts", "Bob/Laina/Kris/Alex/Dom/Spencer/Maddie/Ingrid/Ryan/Linda/Mat/Tom/Joan", "Catania → Malta Dec 31, 12:45–13:35 for listed flight group. Mat & Linda arrive from Paris at 13:00. Jan 3 vintage bus tour. Jan 5 Alex & Dom fly to Rome; Ryan heads home. Jessie’s Malta flight is listed but she is absent from the lodging roster (14 guests vs 13 named); confirm. Jan 5–7: 11 guests listed, 10 named.", "", []], "london2": ["Jan 8–10", "London lodging not specified", "Bob/Laina/Kris/Ingrid", "Bob & Laina stay two nights; Kris and Ingrid return Jan 9. Bob & Laina return Jan 10.", "", []], "rome": ["Jan 5–9", "Rome Airbnb / lodging to confirm", "Dom/Alex", "Jan 5 flight Malta → Rome 11:30–13:05. Jan 6 Colosseum and football; Jan 7 Vatican Museums; Jan 8 Pantheon and Trevi Fountain; Jan 9 fly home.", "", []], "gozo": ["Jan 8 onward", "The Duke Boutique Hotel", "Spencer/Maddie", "Hotel listed Jan 8 in Malta/London row; assignment inferred from the itinerary. Confirm stay dates. Return flight Jan 9.", "", []], "home": ["Jan 8–14", "Hilton Hotel Munich; Fairfield Inn & Suites Allentown West; South Philadelphia Airbnb", "Tom/Joan", "Malta departure date conflicts (Jan 8 vs Jan 10). Workbook lists Munich overnight Jan 10, Allentown Jan 11–12, Philadelphia Jan 13 and home Jan 14.", "", []]};
+function staySlide(key,title){const d=stayData[key]; const el=document.createElement('div');el.className='slide detail-slide';el.innerHTML=`<div class="eyebrow">${d[0]} · Where we stay</div><h2>${title}</h2><div class="detail-layout"><div class="detail-copy"><h3>${d[1]}</h3><div class="eyebrow">Traveling together</div><div class="people">${d[2].split('/').map(n=>`<span>${n}</span>`).join('')}</div><p>${d[3]}</p>${d[4]?`<a href="${d[4]}" target="_blank" rel="noopener">Property website / photo gallery ↗</a>`:'<p class="detail-note">Property photos not verified.</p>'}</div>${d[5].length?`<div class="detail-photos">${d[5].map(p=>`<figure><img src="${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('')}</div>`:''}</div><div class="detail-note">Source: family itinerary workbook · dates and lodging subject to confirmation.</div>`;addSlide(el);}
+function nightTrain(){const el=document.createElement('div');el.className='slide detail-slide';el.innerHTML=`<div class="eyebrow">Dec 23–24 · Christmas Eve arrival · 12 travelers</div><h2>Night train to Sicily</h2><div class="detail-layout"><div class="detail-copy"><div class="time-grid"><div><strong>23:49</strong>Dec 23 · Salerno departure<br>InterCity Notte 1955</div><div><strong>07:12</strong>Dec 24 · Giarre-Riposto arrival</div><div><strong>07:28</strong>Regionale 12959 departure</div><div><strong>08:15</strong>Catania Aeroporto Fontanarossa arrival</div></div><p>8h 26m total · 16-minute connection. The sleeper travels across the Strait of Messina aboard a train ferry.</p><p><b>Provisional timetable:</b> verify train numbers, times and connection with Trenitalia before travel.</p><a href="https://www.trenitalia.com/en/connections/intercity-notte.html" target="_blank" rel="noopener">Trenitalia ↗</a> · <a href="https://www.seat61.com/trains-and-routes/trenitalia-intercity-notte.htm" target="_blank" rel="noopener">Sleeper cabin photos ↗</a></div><div class="detail-photos"><figure><img src="https://www.seat61.com/images/intercity-notte.jpg" alt="Intercity Notte sleeper train"><figcaption>Intercity Notte · Seat 61</figcaption></figure><figure><img src="https://www.seat61.com/images/sicily-ferry-night.jpg" alt="Train ferry at dawn"><figcaption>Train ferry approaching Sicily · Richard Simcox / Seat 61</figcaption></figure></div></div><div class="detail-note">Illustrative train photos; not the assigned carriage. Times from the workbook, not verified bookings.</div>`;addSlide(el);}
+
 legs.forEach((leg, i)=>{
   const prev = i>0 ? legs[i-1] : null;
 
   if(i===0){
+    staySlide("london1","First night in London");
     return;
   } else if(leg.hops){
-    leg.hops.forEach(hop=>{
+    leg.hops.forEach((hop,hopIndex)=>{
+      if(hopIndex===1) staySlide("naples","A night in Naples");
       buildTransitMapSlide({
         title: hop.title,
         eyebrow: leg.dates + (leg.country? " · "+leg.country: ""),
@@ -673,6 +682,8 @@ legs.forEach((leg, i)=>{
       });
     });
   } else {
+    if(leg.key==="salerno") staySlide("groupLondon","Meanwhile, in London");
+    if(leg.key==="syracuse") nightTrain();
     buildTransitMapSlide({
       title: leg.city,
       eyebrow: leg.dates + (leg.country? " · "+leg.country: ""),
@@ -682,6 +693,8 @@ legs.forEach((leg, i)=>{
     });
   }
 
+  staySlide(leg.key,leg.city);
+  if(leg.key==="salerno") return;
   const g = document.createElement("div");
   g.className = "slide gallery-slide";
   g.innerHTML = `
@@ -700,6 +713,9 @@ legs.forEach((leg, i)=>{
   addSlide(g);
 });
 
+staySlide("rome","Dom & Alex · Rome");
+staySlide("gozo","A final Malta stay");
+staySlide("home","Tom & Joan · Homeward bound");
 /* Closing slide */
 (function(){
   const s = document.createElement("div");
